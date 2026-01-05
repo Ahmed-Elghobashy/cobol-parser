@@ -1,0 +1,85 @@
+{
+  parserClass="com.example.minicobol.parser.MiniCobolParser"
+  psiClassPrefix="MiniCobol"
+  psiImplClassSuffix="Impl"
+  psiPackage="com.example.minicobol.psi"
+  psiImplPackage="com.example.minicobol.psi.impl"
+  elementTypeHolderClass="com.example.minicobol.psi.MiniCobolTypes"
+  elementTypeClass="com.example.minicobol.psi.MiniCobolElementType"
+  tokenTypeClass="com.example.minicobol.psi.MiniCobolTokenType"
+  psiFileRoot="MiniCobolFile"
+
+  tokens = [
+    IDENTIFICATION_KW="IDENTIFICATION"
+    DIVISION_KW="DIVISION"
+    PROGRAM_ID_KW="PROGRAM-ID"
+    DATA_KW="DATA"
+    WORKING_STORAGE_KW="WORKING-STORAGE"
+    SECTION_KW="SECTION"
+    PROCEDURE_KW="PROCEDURE"
+    PERFORM_KW="PERFORM"
+    VARYING_KW="VARYING"
+    FROM_KW="FROM"
+    BY_KW="BY"
+    UNTIL_KW="UNTIL"
+    STOP_KW="STOP"
+    RUN_KW="RUN"
+    DISPLAY_KW="DISPLAY"
+    PIC_KW="PIC"
+    VALUE_KW="VALUE"
+    DOT="."
+    LPAREN="("
+    RPAREN=")"
+    EQ="="
+    NUMBER="NUMBER"
+    IDENTIFIER="IDENTIFIER"
+    STRING="STRING"
+  ]
+}
+
+file ::= line_item*
+
+line_item ::= line_number statement
+
+line_number ::= NUMBER
+
+statement ::= identification_division
+            | program_id_statement
+            | data_division
+            | working_storage_section
+            | data_entry
+            | procedure_division
+            | paragraph
+            | perform_statement
+            | stop_run_statement
+            | display_statement
+
+identification_division ::= IDENTIFICATION_KW DIVISION_KW DOT
+
+program_id_statement ::= PROGRAM_ID_KW DOT IDENTIFIER DOT
+
+data_division ::= DATA_KW DIVISION_KW DOT
+
+working_storage_section ::= WORKING_STORAGE_KW SECTION_KW DOT
+
+procedure_division ::= PROCEDURE_KW DIVISION_KW DOT
+
+paragraph ::= IDENTIFIER DOT
+
+data_entry ::= level_number IDENTIFIER PIC_KW pic_clause value_clause? DOT
+
+level_number ::= NUMBER
+
+pic_clause ::= NUMBER LPAREN NUMBER RPAREN
+
+value_clause ::= VALUE_KW NUMBER
+
+perform_statement ::= PERFORM_KW IDENTIFIER VARYING_KW IDENTIFIER FROM_KW NUMBER BY_KW NUMBER UNTIL_KW condition
+
+condition ::= IDENTIFIER EQ NUMBER
+
+stop_run_statement ::= STOP_KW RUN_KW DOT
+
+display_statement ::= DISPLAY_KW display_operand+ DOT
+
+display_operand ::= STRING | IDENTIFIER | NUMBER

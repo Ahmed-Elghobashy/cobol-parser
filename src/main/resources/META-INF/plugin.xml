@@ -1,0 +1,16 @@
+<idea-plugin>
+  <id>com.example.minicobol</id>
+  <name>MiniCobol</name>
+  <vendor>Example</vendor>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <fileType name="MiniCobol" language="MiniCobol" extensions="cob,cbl"
+              implementationClass="com.example.minicobol.MiniCobolFileType"/>
+    <lang.parserDefinition language="MiniCobol"
+                           implementationClass="com.example.minicobol.MiniCobolParserDefinition"/>
+    <lang.syntaxHighlighterFactory language="MiniCobol"
+                                   implementationClass="com.example.minicobol.MiniCobolSyntaxHighlighterFactory"/>
+  </extensions>
+</idea-plugin>
